@@ -35,5 +35,6 @@
   <delta_log>
     <entry version="1.0.0" timestamp="2026-12-30T01:41:00Z">Initialized wake_4p_lab_context.xml during TASK-01 WSL2 bootstrap on branch jhood/bootstrap-scaffold.</entry>
     <entry version="1.1.0" timestamp="2026-12-30T02:28:00Z">Closed Epic wake-4p-lab across TASK-01 through TASK-06 (PRs #1-#5), added JSON clipboard copy control, verified live localhost run on 127.0.0.1:5173, and documented standalone saiph-core exception.</entry>
+    <entry version="1.1.0" timestamp="2026-12-30T02:28:00Z">Closed Epic wake-4p-lab across TASK-01 through TASK-06 (PRs #1-#5), added JSON clipboard copy control, verified live localhost run on 127.0.0.1:5173, and documented standalone saiph-core exception.</entry>
   </delta_log>
 </project_context_override>
