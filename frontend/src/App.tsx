@@ -13,6 +13,7 @@ export function App() {
   const [running, setRunning] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [runData, setRunData] = useState<RunResponse | null>(null);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
     fetch("/api/datasets")
@@ -34,6 +35,7 @@ export function App() {
   async function handleRun() {
     setRunning(true);
     setError(null);
+    setCopyStatus("idle");
     try {
       const res = await fetch("/api/run", {
         method: "POST",
@@ -56,6 +58,32 @@ export function App() {
       setError(err instanceof Error ? err.message : "Unexpected error executing run.");
     } finally {
       setRunning(false);
+    }
+  }
+
+  async function handleCopyResults() {
+    if (!runData) return;
+    const text = JSON.stringify(runData, null, 2);
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "absolute";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      setCopyStatus("copied");
+      window.setTimeout(() => setCopyStatus("idle"), 2000);
+    } catch {
+      setCopyStatus("failed");
+      window.setTimeout(() => setCopyStatus("idle"), 2500);
     }
   }
 
@@ -97,7 +125,23 @@ export function App() {
         )}
 
         <section className="panel" aria-labelledby="output-heading" aria-live="polite">
-          <h2 id="output-heading">Generated Output &amp; Status</h2>
+          <div className="output-header">
+            <h2 id="output-heading">Generated Output &amp; Status</h2>
+            {runData && (
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={handleCopyResults}
+                aria-label="Copy full run results as JSON to clipboard"
+              >
+                {copyStatus === "copied"
+                  ? "Copied JSON!"
+                  : copyStatus === "failed"
+                    ? "Copy failed"
+                    : "Copy Results (JSON)"}
+              </button>
+            )}
+          </div>
           {result ? (
             <>
               <p>
