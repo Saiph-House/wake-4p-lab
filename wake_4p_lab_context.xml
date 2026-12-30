@@ -1,29 +1,22 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project_context_override
-  id="WAKE_4P_LAB"
-  parent_master="SaiphHouse_Context.xml"
-  version="1.0.0"
-  last_audited="2026-12-30T01:41:00Z">
-
+<?xml version='1.0' encoding='utf-8'?>
+<project_context_override id="WAKE_4P_LAB" parent_master="SaiphHouse_Context.xml" version="1.1.0" last_audited="2026-12-30T02:28:00Z">
   <metadata>
     <project_id>Saiph-House/wake-4p-lab</project_id>
     <owner>James Jerrell Hood (jameshood118)</owner>
     <entity>Saiph House LLC (EIN: 42-4369705)</entity>
     <purpose>CPU-only sandbox pairing a 4-parameter bigram LLM (alp, hce, shem, shaun) with a 4-channel Finnegans Wake multiplexer harness (CH 00 ALP, CH 01 HCE, CH 02 Shem, CH 03 Shaun).</purpose>
   </metadata>
-
   <governance_bindings>
     <binding id="GOV_MASTER" file="SaiphHouse_Context.xml" />
     <binding id="GOV_BASELINE" file="global_coding_baseline.xml" version="1.3.0" />
     <binding id="GOV_MANIFEST" file="human_os_manifest.json" version="v13.0.0_Saiph_Streamlined" />
   </governance_bindings>
-
   <boundaries_and_exclusions>
     <rule id="QUARANTINE_CH03">CH 03 (Shaun) executes probabilistic word math only: no filesystem writes, no DB custody, and no outbound network calls.</rule>
     <rule id="CPU_ONLY">Lightweight CPU-only testbed; no multi-GB model weights or external cloud APIs.</rule>
     <rule id="OPSEC_NAMING">Keep public-facing docs strictly focused on the 4-parameter LLM and Finnegans Wake multiplexer experiment.</rule>
+    <rule id="STANDALONE_NO_SAIPH_CORE">Intentionally unlinked from private saiph-core to preserve public portability and keep private ETL/governance internals isolated.</rule>
   </boundaries_and_exclusions>
-
   <tech_stack_and_tooling>
     <local_roots>/home/jameshood118/projects/wake-4p-lab</local_roots>
     <remote_hosts>github.com:Saiph-House/wake-4p-lab</remote_hosts>
@@ -31,17 +24,17 @@
     <frontend>Vite + React 19 + TypeScript (WCAG 2.2 AA &amp; Section 508, zero innerHTML)</frontend>
     <verification_commands>./scripts/precheck.sh</verification_commands>
   </tech_stack_and_tooling>
-
   <ordered_execution_roadmap>
-    <step id="TASK-01" status="IN_PROGRESS">Bootstrap repo, uv env, SSH signing, precheck.sh, context XML, and jhood/bootstrap-scaffold branch.</step>
-    <step id="TASK-02" status="QUEUED">Core 4-parameter LLM engine (engine_4p.py) with pure Python forward/softmax/loss/backprop.</step>
-    <step id="TASK-03" status="QUEUED">4-channel multiplexer (channels.py): CH 00 ALP, CH 01 HCE, CH 02 Shem, CH 03 Shaun.</step>
-    <step id="TASK-04" status="QUEUED">Localhost FastAPI bridge (api.py) and append-only SQLite ledger (ledger.py).</step>
-    <step id="TASK-05" status="QUEUED">Accessible React + TypeScript viewer (MatrixInspector, ChannelTrace, TokenControls).</step>
-    <step id="TASK-06" status="QUEUED">Finnegans Wake micro-corpus (wake_pairs.json) and verification suite.</step>
+    <step id="TASK-01" status="COMPLETED">Bootstrap repo, uv env, SSH signing, precheck.sh, context XML, and jhood/bootstrap-scaffold branch.</step>
+    <step id="TASK-02" status="COMPLETED">Core 4-parameter LLM engine (engine_4p.py) with pure Python forward/softmax/loss/backprop.</step>
+    <step id="TASK-03" status="COMPLETED">4-channel multiplexer (channels.py): CH 00 ALP, CH 01 HCE, CH 02 Shem, CH 03 Shaun.</step>
+    <step id="TASK-04" status="COMPLETED">Localhost FastAPI bridge (api.py) and append-only SQLite ledger (ledger.py).</step>
+    <step id="TASK-05" status="COMPLETED">Accessible React + TypeScript viewer (MatrixInspector, ChannelTrace, TokenControls).</step>
+    <step id="TASK-06" status="COMPLETED">Finnegans Wake micro-corpus (wake_pairs.json) and verification suite.</step>
   </ordered_execution_roadmap>
-
   <delta_log>
     <entry version="1.0.0" timestamp="2026-12-30T01:41:00Z">Initialized wake_4p_lab_context.xml during TASK-01 WSL2 bootstrap on branch jhood/bootstrap-scaffold.</entry>
+    <entry version="1.1.0" timestamp="2026-12-30T02:28:00Z">Closed Epic wake-4p-lab across TASK-01 through TASK-06 (PRs #1-#5), added JSON clipboard copy control, verified live localhost run on 127.0.0.1:5173, and documented standalone saiph-core exception.</entry>
+    <entry version="1.1.0" timestamp="2026-12-30T02:28:00Z">Closed Epic wake-4p-lab across TASK-01 through TASK-06 (PRs #1-#5), added JSON clipboard copy control, verified live localhost run on 127.0.0.1:5173, and documented standalone saiph-core exception.</entry>
   </delta_log>
 </project_context_override>
