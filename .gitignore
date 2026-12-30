@@ -1,0 +1,25 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Local secrets & runtime databases
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+
+# Windows NTFS sidecars & OS noise
+*:Zone.Identifier
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+{
+  "name": "tick_tock",
+  "vocab": ["tick", "tock"],
+  "tokens": [0, 1, 0, 1, 0, 1]
+}
