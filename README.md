@@ -2,7 +2,7 @@
 
 **Wake-Mux 4-Channel Execution Harness & CPU-Only 4-Parameter Bigram LLM**
 
-* **DOI:** Pending `v1.0.0` Zenodo mint (backfilled post-release)
+* **DOI:** `10.5281/zenodo.25822790` (https://doi.org/10.5281/zenodo.25822790)
 * **License:** MIT (software deposit; see `.zenodo.json` and `CITATION.cff`)
 
 ## Authorship & Provenance
@@ -53,4 +53,4 @@ Clean-room checks executed locally against gitignored `data/Book 1.md`:
 
 ## How to Cite
 
-See `CITATION.cff` and `.zenodo.json`. A permanent Zenodo DOI citation will be backfilled here after the `v1.0.0` release is archived.
+See `CITATION.cff` and `.zenodo.json`. Permanent DOI: `https://doi.org/10.5281/zenodo.25822790`
