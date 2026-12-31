@@ -1,0 +1,24 @@
+{
+  "title": "wake-4p-lab: Wake-Mux 4-Channel Execution Harness & CPU-Only 4-Parameter Bigram LLM",
+  "upload_type": "software",
+  "description": "A lightweight, CPU-only experimental sandbox pairing a pure-Python 4-parameter bigram language model (alp, hce, shem, shaun) with the Wake-Mux 4-channel execution harness inspired by James Joyce's Finnegans Wake. Features strict channel isolation (CH 03 Shaun executes probabilistic word math only with no filesystem, DB, or network access), an append-only SQLite lineage ledger, an accessible React 19 + TypeScript viewer (WCAG 2.2 AA), and clean-room localization/decoy verification checks.",
+  "creators": [
+    {
+      "name": "Hood, James J.",
+      "affiliation": "Saiph House LLC",
+      "orcid": "0009-0002-6456-7295"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Wake-Mux",
+    "4-channel multiplexer",
+    "bigram language model",
+    "Finnegans Wake",
+    "LLM execution harness",
+    "deterministic verification",
+    "reproducible software",
+    "CPU-only NLP",
+    "WCAG 2.2 AA"
+  ]
+}

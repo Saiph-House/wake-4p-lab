@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "wake-4p-lab: Wake-Mux 4-Channel Execution Harness & CPU-Only 4-Parameter Bigram LLM"
+version: "1.0.0"
+date-released: "2026-12-30"
+authors:
+  - family-names: "Hood"
+    given-names: "James J."
+    affiliation: "Saiph House LLC"
+    orcid: "https://orcid.org/0009-0002-6456-7295"
+repository-code: "https://github.com/Saiph-House/wake-4p-lab"
+license: "MIT"
+keywords:
+  - "Wake-Mux"
+  - "4-channel multiplexer"
+  - "bigram language model"
+  - "Finnegans Wake"
+  - "reproducible software"
